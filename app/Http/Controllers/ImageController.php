@@ -16,7 +16,8 @@ class ImageController extends Controller
     {
         return view('image');
     }
-
+   
+    
     /**
      * Show the form for creating a new resource.
      *
@@ -77,7 +78,8 @@ class ImageController extends Controller
      */
     public function show($id)
     {
-        //
+        $dl = File::find($id);
+        return Storage::download($dl->path);
     }
 
     /**

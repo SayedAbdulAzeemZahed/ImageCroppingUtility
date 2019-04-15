@@ -22,14 +22,17 @@
         </div>
         {{ csrf_field() }}
         <button type="submit" class="btn btn-primary">Submit</button>
-    </form>
+        
+   
     <div class="row mt-5">
         <p><img id="previewimage" style="display:none;"/></p>
         @if(session('path'))
             <img src="{{ session('path') }}" />
         @endif
     </div>
+   
 </div>
+
 @endsection
   
 @section('footer')
