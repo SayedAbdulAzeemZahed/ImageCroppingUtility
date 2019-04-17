@@ -25,7 +25,7 @@
         <button type="submit" class="btn btn-primary">Crap</button>
         <p>@{{message}}</p>
         @if(session('path'))
-            <a  href="{{ session('path') }}" class="btn btn-success"  v-on:click="dothis">Save</a>
+            <a  href="{{ session('path') }}" download class="btn btn-success"  v-on:click="dothis">Save</a>
         @endif
     </form>
     <div class="row mt-5">
