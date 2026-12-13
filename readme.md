@@ -1,71 +1,92 @@
-<p align="center"><img src="https://laravel.com/assets/img/components/logo-laravel.svg"></p>
+# Image Cropping Utility
 
-<p align="center">
-<a href="https://travis-ci.org/laravel/framework"><img src="https://travis-ci.org/laravel/framework.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://poser.pugx.org/laravel/framework/d/total.svg" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://poser.pugx.org/laravel/framework/v/stable.svg" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://poser.pugx.org/laravel/framework/license.svg" alt="License"></a>
-</p>
+A Laravel web utility for uploading, cropping, and managing a gallery of images.
 
-## About Laravel
+## Description
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+This application lets a user upload an image, crop it interactively in the
+browser, and store the cropped result. Uploaded images can also be organized
+and browsed in a simple image gallery with titles and delete support.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Tech Stack
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- PHP 7.1+ / Laravel 5.8
+- [Intervention Image](http://image.intervention.io/) for server-side image
+  manipulation (crop/resize/save)
+- MySQL (or any Laravel-supported database) for gallery metadata
+- Laravel Mix (Webpack), Bootstrap 4, jQuery, Sass for the front end
+- Blade templates for views
 
-## Learning Laravel
+## Features
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- **Upload** — upload a profile/source image through a web form.
+- **Crop** — interactively select a crop area and submit the crop
+  coordinates (`x1`, `y1`, `w`, `h`) to the server, which crops and saves the
+  resulting image.
+- **Gallery** — upload titled images into a gallery, list them, and remove
+  individual entries.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 1100 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost you and your team's skills by digging into our comprehensive video library.
+## Architecture
 
-## Laravel Sponsors
+Standard Laravel MVC structure:
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+- `app/Http/Controllers/ImageController.php` — handles upload and crop
+  requests, using Intervention Image to perform the crop and persisting the
+  cropped file under `storage/app/public/profile_images`.
+- `app/Http/Controllers/ImageGalleryController.php` — handles gallery image
+  uploads, listing, and deletion, backed by the `ImageGallery` Eloquent
+  model.
+- `resources/views` — Blade views for the crop UI and the gallery.
+- `routes/web.php` — maps the above to the application's routes.
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[British Software Development](https://www.britishsoftware.co)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- [UserInsights](https://userinsights.com)
-- [Fragrantica](https://www.fragrantica.com)
-- [SOFTonSOFA](https://softonsofa.com/)
-- [User10](https://user10.com)
-- [Soumettre.fr](https://soumettre.fr/)
-- [CodeBrisk](https://codebrisk.com)
-- [1Forge](https://1forge.com)
-- [TECPRESSO](https://tecpresso.co.jp/)
-- [Runtime Converter](http://runtimeconverter.com/)
-- [WebL'Agence](https://weblagence.com/)
-- [Invoice Ninja](https://www.invoiceninja.com)
-- [iMi digital](https://www.imi-digital.de/)
-- [Earthlink](https://www.earthlink.ro/)
-- [Steadfast Collective](https://steadfastcollective.com/)
-- [We Are The Robots Inc.](https://watr.mx/)
-- [Understand.io](https://www.understand.io/)
-- [Abdel Elrafa](https://abdelelrafa.com)
+## Getting Started
 
-## Contributing
+### Prerequisites
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- PHP 7.1+ with the GD or Imagick extension
+- Composer
+- Node.js / npm
+- A database (MySQL, SQLite, etc.)
 
-## Security Vulnerabilities
+### Installation
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+git clone <repo-url>
+cd ImageCroppingUtility
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan storage:link
+```
 
-## License
+Configure your database connection in `.env`, then run migrations:
 
-The Laravel framework is open-source software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+php artisan migrate
+```
+
+Build front-end assets and start the dev server:
+
+```bash
+npm run dev
+php artisan serve
+```
+
+## Configuration
+
+All configuration is driven by environment variables in `.env` (see
+`.env.example` for the full list of stock Laravel placeholders — database
+connection, app key, mail, cache/session drivers, etc.). No real credentials
+are present in this repository; copy `.env.example` to `.env` and fill in
+values for your own environment.
+
+## Project Context
+
+This is a small, self-contained portfolio project demonstrating image
+upload/crop handling in Laravel with the Intervention Image library, plus a
+basic CRUD-style gallery feature.
+
+## Author
+
+Sayed Abdul Azeem Zahed
